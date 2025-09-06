@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow Max</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<header>
+  <div class="brand">Follow Max</div>
+  <div class="menu"><i class="fas fa-bars"></i></div>
+</header>
+
+<section class="hero">
+  <h2>مرحبا بك في افضل موقع لترويج الحسابات الحقيقيه</h2>
+  <div class="slider">
+    <div class="slides">
+      <img src="https://via.placeholder.com/600x200/5b21b6/ffffff?text=صورة+1" alt="slide1">
+      <img src="https://via.placeholder.com/600x200/9333ea/ffffff?text=صورة+2" alt="slide2">
+      <img src="https://via.placeholder.com/600x200/7c3aed/ffffff?text=صورة+3" alt="slide3">
+    </div>
+  </div>
+  <p>لترويج TikTok , Instagram , Facebook , Twitter , Like</p>
+</section>
+
+<section class="cards">
+  <div class="card"><i class="fab fa-facebook"></i><h3>ترويج حسابات فيسبوك</h3></div>
+  <div class="card"><i class="fab fa-instagram"></i><h3>ترويج حسابات انستغرام</h3></div>
+  <div class="card"><i class="fab fa-tiktok"></i><h3>ترويج حسابات تيك توك</h3></div>
+  <div class="card"><i class="fab fa-twitter"></i><h3>ترويج حسابات تويتر</h3></div>
+</section>
+
+<!-- المودال -->
+<div id="menuModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal>✕</button>
+
+    <div class="profile-pic">
+      <img src="https://via.placeholder.com/150" alt="profile">
+    </div>
+
+    <div class="buttons" id="menu-buttons">
+      <button class="btn main" data-show="register"><i class="fas fa-user"></i> إنشاء حساب / تسجيل دخول</button>
+      <button class="btn telegram"><i class="fab fa-telegram"></i> قناتي تلجرام</button>
+      <button class="btn youtube"><i class="fab fa-youtube"></i> قناتي يوتيوب</button>
+    </div>
+
+    <div id="auth-sections">
+      <!-- إنشاء حساب -->
+      <div class="auth-section" id="register-section">
+        <h3>إنشاء حساب</h3>
+        <input type="email" id="reg-email" placeholder="البريد الإلكتروني">
+        <div class="password-field">
+          <input type="password" id="reg-password" placeholder="كلمة المرور">
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <div class="password-field">
+          <input type="password" id="reg-confirm" placeholder="تأكيد كلمة المرور">
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <button class="btn submit" id="register-btn">تسجيل</button>
+        <p>عندك حساب؟ <a href="#" data-show="login">تسجيل دخول</a></p>
+      </div>
+
+      <!-- تسجيل دخول -->
+      <div class="auth-section" id="login-section">
+        <h3>تسجيل دخول</h3>
+        <input type="email" id="login-email" placeholder="البريد الإلكتروني">
+        <div class="password-field">
+          <input type="password" id="login-password" placeholder="كلمة المرور">
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <button class="btn submit" id="login-btn">دخول</button>
+        <div style="margin:10px 0;">أو</div>
+        <!-- Google Sign-In Button -->
+        <div id="g_id_onload"
+             data-client_id="856770985630-8b8rstfndpb6r28t67gfbdej8s1ua68l.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-login_uri=""
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="filled_blue"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
+        <p>ما عندك حساب؟ <a href="#" data-show="register">إنشاء حساب</a></p>
+        <p><a href="#" data-show="forgot">نسيت كلمة السر؟</a></p>
+      </div>
+
+      <!-- نسيت كلمة السر -->
+      <div class="auth-section" id="forgot-section">
+        <h3>إعادة تعيين كلمة السر</h3>
+        <input type="email" id="forgot-email" placeholder="أدخل بريدك الإلكتروني">
+        <button class="btn submit" id="send-code-btn">إرسال كود التحقق</button>
+      </div>
+
+      <!-- إدخال كود التحقق -->
+      <div class="auth-section" id="code-section">
+        <h3>أدخل كود التحقق</h3>
+        <input type="text" id="verification-code" placeholder="أدخل الكود">
+        <button class="btn submit" id="verify-code-btn">تأكيد الكود</button>
+      </div>
+
+      <!-- تغيير كلمة السر -->
+      <div class="auth-section" id="reset-section">
+        <h3>تغيير كلمة السر</h3>
+        <div class="password-field">
+          <input type="password" id="new-password" placeholder="كلمة السر الجديدة">
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <div class="password-field">
+          <input type="password" id="confirm-password" placeholder="تأكيد كلمة السر">
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <button class="btn submit" id="reset-password-btn">تأكيد التغيير</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
